@@ -1,11 +1,6 @@
-# Agent Scenario Testing
+# Agent scenario testing
 
-Test an LLM agent with **other agents**: a simulated user drives a
-conversation with the agent under test, and a judge agent grades the transcript
-against plain-language criteria. The agent under test here is a small
-[CrewAI](https://github.com/crewAIInc/crewAI) travel planner; the simulation and
-judging come from [LangWatch Scenario](https://github.com/langwatch/scenario);
-[pytest](https://docs.pytest.org/) runs everything.
+Test a [CrewAI](https://github.com/crewAIInc/crewAI) travel planner by simulating a conversation and grading the transcript against plain-language criteria. [LangWatch Scenario](https://github.com/langwatch/scenario) provides the simulated user and the judge. [pytest](https://docs.pytest.org/) runs the scenarios.
 
 ## Why
 
@@ -49,16 +44,7 @@ history) and calls `TravelAgentAdapter.call()`, which formats the history as a
 transcript and kicks off the crew. When the simulator decides the conversation
 is done (or `max_turns` is hit), the judge is asked for a verdict.
 
-```mermaid
-flowchart LR
-    T[pytest test] -->|scenario.run| S[Scenario executor]
-    S -->|turn| U[User Simulator Agent<br/>LLM plays the persona]
-    S -->|turn| A[TravelAgentAdapter.call]
-    A --> C[CrewAI Travel Planner crew]
-    C --> A
-    S -->|end of conversation| J[Judge Agent<br/>grades against criteria]
-    J -->|success / reasoning| T
-```
+![Agent scenario testing · Architecture and data flow](docs/architecture.svg)
 
 ## Run
 
